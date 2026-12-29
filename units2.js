@@ -1,0 +1,177 @@
+"use strict";
+UNITS.push(
+{t:"Real-life English",d:"What patients actually say",c:"#c56a2d",L:[
+{t:"Phrasal verbs",tip:"Patients use phrasal verbs all the time. Learn them as whole words.",q:[
+["p",[["come down with","catch an illness"],["get over","recover from"],["pass out","faint"],["throw up","vomit"]]],
+["l","I came down with something on holiday.","What happened?",["She became ill","She fell","She came home early"],0],
+["m","\"The swelling's gone down\" means it has",["got worse","reduced","spread"],1,"Go down = become smaller."],
+["m","\"It took me weeks to get over it.\" The patient",["recovered slowly","is still ill","had an operation"],0,"Get over = recover."],
+["l","My back gave out when I lifted the box.","What happened to his back?",["It suddenly failed","It improved","It itched"],0],
+["w","Say it naturally","I have been trying to cut down on salt",["cutting","of"]]]},
+{t:"Describing pain",tip:"Ask what the pain is like, then listen for the adjective.",q:[
+["p",[["throbbing","beating like a pulse"],["stabbing","sudden and sharp, like a knife"],["dull","constant but not sharp"],["burning","hot"]]],
+["l","It's like a tight band around my chest.","Which word fits the notes?",["constricting","itching","throbbing"],0],
+["m","\"It comes and goes\" describes pain that is",["constant","intermittent","severe"],1,"Intermittent = not continuous."],
+["m","\"It shoots down my leg\" means the pain",["radiates","is dull","has stopped"],0,"Radiates = travels."],
+["g","\"The pain is agony\" is best recorded as ___ pain. (s…)",["severe"],"Severe is the clinical word."],
+["w","Ask about severity","How bad is the pain from one to ten",["much","painful"]]]},
+{t:"Feelings and mood",tip:"Mood words are often informal. Know what they hide.",q:[
+["p",[["fed up","unhappy and bored"],["on edge","tense"],["worn out","exhausted"],["down","sad"]]],
+["l","I've been snapping at the kids lately.","How has she been?",["irritable","sleepy","confused"],0],
+["m","\"I'm at the end of my tether\" means",["I can't cope any more","I'm nearly finished","I'm relaxed"],0,"No patience or strength left."],
+["m","\"I've lost interest in everything\" suggests you should explore",["low mood","eyesight","diet only"],0,"Loss of interest is a key symptom."],
+["l","It's all getting on top of me.","How does the patient feel?",["overwhelmed","proud","bored"],0],
+["w","Respond kindly","That sounds like a lot to deal with",["dealing","sound"]]]},
+{t:"British hospital words",tip:"The test uses international accents, but British and Australian terms are common.",q:[
+["p",[["theatre","operating room"],["A&E","emergency department"],["chemist","pharmacy"],["surgery (a place)","doctor's office"]]],
+["m","\"She's in theatre\" means she is",["watching a play","having an operation","in the waiting room"],1,"Theatre = operating theatre."],
+["l","Pop up on the couch for me, please.","What should the patient do?",["lie on the examination bed","sit in the waiting room","stand up"],0],
+["m","\"A fortnight\" is",["four nights","two weeks","forty days"],1,"Fourteen nights."],
+["l","The district nurse pops in twice a week.","What does the nurse do?",["visits the home","phones the hospital","works at night"],0],
+["g","A nurse in charge of a ward in the UK is traditionally called a ___ .",["sister","matron","charge nurse"],"Sister or charge nurse."]]}]},
+{t:"Part A master",d:"The notes that come up again and again",c:"#3d8bfd",L:[
+{t:"Medicine history",tip:"Expect drug names, doses, side effects and reasons for stopping.",q:[
+["l","I was on metformin, but it upset my stomach, so they switched me.","Why did metformin stop?",["stomach upset","high cost","no effect"],0],
+["l","I only take it as and when.","How often does the patient take it?",["only when needed","every morning","twice a day"],0],
+["g","You hear: \"The tablets made me drowsy.\" Notes: tablets caused ___",["drowsiness"],"Change the form only when the grammar needs it."],
+["l","I've come off the steroids now.","What is true?",["He no longer takes them","He has just started","He doubled the dose"],0],
+["m","\"I skip a dose now and then\" suggests",["poor adherence","an allergy","an overdose"],0,"Skip = miss."],
+["p",[["over the counter","without prescription"],["repeat prescription","regular supply"],["side effect","unwanted reaction"],["course","a fixed period of treatment"]]]]},
+{t:"Family and past",tip:"Listen for who has the condition. It is a common trap.",q:[
+["l","My dad's side all have heart trouble, but Mum's family live forever.","Who has heart disease?",["the father's family","the mother's family","both"],0],
+["l","I had my appendix out as a teenager.","What was the operation?",["appendicectomy","tonsillectomy","hernia repair"],0],
+["l","I had a miscarriage before my first son was born.","How many sons does she mention?",["at least one","none","three"],0],
+["m","\"It runs in the family\" means the condition is",["hereditary","infectious","mild"],0,"Several relatives have it."],
+["l","My twin's diabetic, but I've always tested negative.","Who has diabetes?",["the twin","the patient","both"],0],
+["w","Ask about family","Is there any history of heart disease in your family",["families","there is"]]]},
+{t:"Work and lifestyle",tip:"Jobs, smoking, alcohol, exercise and home life often fill gaps.",q:[
+["l","I gave up the cigarettes when my grandson was born.","The patient is",["an ex-smoker","a smoker","a non-smoker all his life"],0],
+["l","I'm on my feet all day in the shop.","What does the job involve?",["standing","driving","sitting"],0],
+["l","I have the odd glass of wine.","How much alcohol?",["very little","a lot","none"],0],
+["m","\"I'm between jobs\" means",["unemployed","working two jobs","retired"],0,"A polite phrase."],
+["l","I live with my daughter, but she's away a lot with work.","Who may need help at home?",["the patient","the daughter's boss","nobody"],0],
+["p",[["sedentary","sits a lot"],["shift work","changing hours"],["carer","looks after someone"],["retired","stopped working"]]]]},
+{t:"Tests and plans",tip:"Plans come at the end. Stay focused for the last two gaps.",q:[
+["l","Let's get some bloods done and take it from there.","What will happen first?",["a blood test","an operation","a scan"],0],
+["l","I'd like you to keep a food diary until I see you next.","What should the patient do?",["record what she eats","stop eating dairy","buy a cookbook"],0],
+["l","I'll refer you to the pain clinic, but there's a waiting list.","What may happen?",["a delay","a cancellation","an extra charge"],0],
+["m","\"We'll keep an eye on it\" means",["monitor it","remove it","test the eyes"],0,"Watch for change."],
+["g","You hear: \"You'll need an MRI scan of your spine.\" Plan: MRI of ___",["spine","the spine"],"Copy the exact word."],
+["p",[["biopsy","tissue sample"],["ultrasound","sound-wave scan"],["ECG","heart tracing"],["swab","sample from a surface"]]]]}]},
+{t:"Part C master",d:"Opinion, inference and meaning",c:"#a24bd8",L:[
+{t:"What do they imply?",tip:"Inference means the idea is there, but not said directly.",q:[
+["m","\"The committee met twelve times. Nothing changed.\" The writer implies the meetings were",["useless","short","secret"],0,"The two sentences together carry the criticism."],
+["m","\"He was, to put it kindly, unprepared.\" The writer thinks he was",["very unprepared","kind","ready"],0,"To put it kindly softens a harsh view."],
+["l","Well, that's one way of looking at it.","The speaker probably",["disagrees","agrees strongly","didn't hear"],0],
+["m","\"The results speak for themselves\" means they are",["obvious","unclear","recorded"],0,"No explanation is needed."],
+["l","You'd think they'd have asked the nurses first.","What does the speaker imply?",["The nurses should have been asked","The nurses refused","The nurses decided"],0],
+["m","\"It is hardly surprising\" means it is",["expected","shocking","unlikely"],0,"Hardly = almost not."]]},
+{t:"Reference words",tip:"This, it, they, such: always look back and name the thing.",q:[
+["m","\"Doctors distrust the tool. This is a pity.\" \"This\" refers to",["the tool","the distrust","the doctors"],1,"The whole idea of the sentence before."],
+["m","\"Two drugs were tested. The former failed.\" Which failed?",["the first","the second","both"],0,"Former = first; latter = second."],
+["m","\"Patients want time, and doctors want it too.\" \"It\" is",["time","patients","money"],0,"Replace the word to check."],
+["m","\"Costs rose by 10%. Such an increase…\" refers to",["the 10% rise","costs in general","income"],0,"Such + noun points back."],
+["m","\"Nurses do so without complaint.\" \"Do so\" replaces",["a verb phrase mentioned before","a noun","the word nurses"],0,"Look back for the action."],
+["p",[["former","the first"],["latter","the second"],["respectively","in the same order"],["the above","mentioned earlier"]]]]},
+{t:"Figures of speech",tip:"You don't need the image. You need what it means here.",q:[
+["m","\"The policy is a double-edged sword.\" It",["has good and bad effects","is dangerous only","is new"],0,"Both edges cut."],
+["m","\"This is only the tip of the iceberg.\"",["Most of the problem is hidden","The problem is cold","It is nearly solved"],0,"You see a small part."],
+["m","\"They moved the goalposts.\" They",["changed the rules unfairly","won","worked harder"],0,"The target changed."],
+["m","\"A sticking plaster on a broken leg\" is",["an inadequate solution","a good first step","a type of cast"],0,"Too small for the problem."],
+["l","We're not out of the woods yet.","What does the speaker mean?",["Problems remain","They are lost","It is finished"],0],
+["p",[["a stumbling block","an obstacle"],["a game changer","a major improvement"],["a grey area","something unclear"],["a drop in the ocean","a tiny amount"]]]]},
+{t:"Strength of a claim",tip:"May, could, suggests, proves: exam options often change the strength.",q:[
+["m","\"The study suggests a link.\" Which option goes too far?",["There may be a link","The study proves the cause","A link is possible"],1,"Suggest is weaker than prove."],
+["p",[["proves","certain"],["suggests","likely"],["may","possible"],["fails to show","no evidence"]]],
+["m","\"All\", \"never\" and \"always\" in an option are",["often wrong","always right","not important"],0,"Extreme words need extreme evidence."],
+["l","It might help some people, I suppose.","How sure is the speaker?",["not very sure","certain","she is angry"],0],
+["m","\"There is little evidence\" means",["almost none","a small useful amount","plenty"],0,"Little = not enough; a little = some."],
+["m","\"By and large, it works.\"",["It works in general","It works for large people","It never works"],0,"By and large = mostly."]]}]},
+{t:"Every letter type",d:"Referral, discharge, transfer, urgent",c:"#d9485f",L:[
+{t:"Referral letters",tip:"Say what you want the specialist to do, and what has been done.",q:[
+["w","Request","I would appreciate your assessment and advice on further management",["advise","assess"]],
+["m","The first paragraph should not contain",["the reason for referral","the patient's full history","the main problem"],1,"Keep the opening short."],
+["m","\"Investigations to date have been unremarkable\" means tests were",["normal","cancelled","abnormal"],0,"Unremarkable = nothing abnormal."],
+["g","She presented ___ a two-month history of weight loss. (preposition)",["with"],"Present with."],
+["m","Which detail helps a cardiologist most?",["palpitations during exercise","a childhood fracture","his favourite sport"],0,"Relevant to the heart."],
+["w","Write the background","His medical history includes asthma and hypertension",["include","histories"]]]},
+{t:"Discharge letters",tip:"The GP needs three things: what happened, what changed, what to do.",q:[
+["m","Best first sentence?",["Mr Reed was discharged today following treatment for pneumonia.","Mr Reed came to our nice ward.","On day one, he had tea."],0,"Event, date and reason."],
+["m","Which change must be explained?",["a medicine that was stopped","the bed number","the lunch menu"],0,"The GP must know what and why."],
+["w","Request a test","Please repeat his blood tests in two weeks",["repeating","on"]],
+["m","\"He made an uneventful recovery\" means",["no complications","he was bored","he did not recover"],0,"Uneventful = without problems."],
+["g","She was advised ___ avoid heavy lifting for six weeks.",["to"],"Advised to + verb."],
+["w","Safety advice","He has been advised to return if the pain worsens",["worse","returning"]]]},
+{t:"Transfer letters",tip:"Care homes and nurses need instructions, not a diagnosis lecture.",q:[
+["m","For a care-home nurse, which matters most?",["how to help him eat safely","the CT scan sequence","the surgeon's name"],0,"It guides daily care."],
+["w","Give an instruction","He requires assistance with washing and dressing",["require","to wash"]],
+["m","\"Mobilises with a frame\" tells the reader",["how he walks","how he sleeps","what he eats"],0,"Mobilise = move around."],
+["m","Best wording?",["Wound dressing every other day.","Her wound should be dressed every other day.","You dress wound."],1,"A complete, polite instruction."],
+["g","Please ___ her for signs of infection. (m…)",["monitor"],"Monitor = watch regularly."],
+["p",[["nil by mouth","no food or drink"],["soft diet","easy-to-chew food"],["bed-bound","cannot leave bed"],["independent","needs no help"]]]]},
+{t:"Urgent letters",tip:"Danger first. The history can wait.",q:[
+["m","Which opening suits an emergency?",["Thank you for seeing Mr Hall, who has signs of a stroke that began 40 minutes ago.","Mr Hall is a keen gardener who lives alone.","I hope this finds you well."],0,"Problem and time of onset."],
+["m","For a suspected stroke, the key fact is",["time of onset","shoe size","holiday plans"],0,"It decides treatment."],
+["w","Say what you did","Aspirin was given and an ambulance was called",["gave","calling"]],
+["m","Vital signs in an urgent letter should be",["included if abnormal","left out","listed for the past year"],0,"They show severity."],
+["g","He is allergic ___ penicillin.",["to"],"Allergic to."],
+["w","Close it","I would be grateful for your immediate attention to this patient",["immediately","attend"]]]}]},
+{t:"Speaking toolkit",d:"History, procedures, advice and relatives",c:"#0fa3b1",L:[
+{t:"Taking a history",tip:"Signpost each change of topic, so the patient can follow you.",q:[
+["w","Signpost","I would now like to ask about your general health",["asking","healthy"]],
+["m","Best way to ask about alcohol?",["Are you an alcoholic?","How much alcohol do you drink in a typical week?","You don't drink, do you?"],1,"Neutral and specific."],
+["m","Before a personal question, say",["Answer this.","I need to ask something a little personal. Is that all right?","Don't be shy."],1,"Ask permission."],
+["l","It's been going on for ages.","What is the best follow-up?",["Roughly how many weeks or months?","OK, next question.","Why didn't you come?"],0],
+["w","Clarify","When you say dizzy what exactly do you mean",["meaning","does"]],
+["m","Summarising the patient's story shows that you",["were listening","are in a hurry","forgot it"],0,"It also lets them correct you."]]},
+{t:"Explaining a procedure",tip:"Before, during, after. Three short steps.",q:[
+["m","Best explanation of a colonoscopy?",["An endoscopic examination of the colon","A thin, flexible camera lets us look at the inside of the bowel","It's nothing"],1,"Plain and visual."],
+["w","Prepare the patient","You may feel some pressure but it should not hurt",["hurts","pressing"]],
+["m","Which comes first?",["asking what they already know","details of recovery","the consent signature"],0,"Start from their knowledge."],
+["p",[["sedation","makes you sleepy"],["local anaesthetic","numbs one area"],["general anaesthetic","puts you to sleep"],["fasting","no food beforehand"]]],
+["l","Will I be awake?","What does the patient want to know about?",["the anaesthetic","the bill","the date"],0],
+["w","Explain risk","Serious problems are rare but I want you to know about them",["knowing","rarely"]]]},
+{t:"Lifestyle advice",tip:"Suggest, don't command. Ask permission first.",q:[
+["m","Best phrase?",["You must lose weight.","Would you be open to talking about your weight?","You're too heavy."],1,"Permission and respect."],
+["w","Suggest","Have you thought about walking to work twice a week",["walk","think"]],
+["m","\"What do you think would work for you?\" helps because",["the patient owns the plan","it saves time","it avoids the topic"],0,"People keep plans they choose."],
+["m","A patient says, \"I've failed before.\" Reply:",["You'll fail again.","Many people need several tries. What helped last time?","Try harder."],1,"Normalise and build on success."],
+["l","I could maybe swap the fizzy drinks for water.","What should you do?",["encourage this step","say it is not enough","change the topic"],0],
+["w","Agree on a goal","Shall we aim for three alcohol free days a week",["aiming","freely"]]]},
+{t:"Relatives and consent",tip:"Check who you may talk to, and what the patient has agreed.",q:[
+["m","A caller asks for her neighbour's results. You should",["explain you can't share them","read them out","email them"],0,"Confidentiality."],
+["w","Explain politely","I am afraid I cannot discuss this without his permission",["permit","discussing"]],
+["m","An angry son says, \"Why was I not told?\" First",["acknowledge his worry","quote the law","end the call"],0,"Empathy comes before rules."],
+["m","Before discussing results with a relative in the room, ask",["the patient if that is all right","the relative to pay","nobody"],0,"The patient decides."],
+["l","Please don't tell my husband yet.","What should you do?",["respect the request","tell him gently","ignore it"],0],
+["w","Support the carer","How are you coping with looking after him",["look","cope"]]]}]},
+{t:"Error clinic",d:"Small mistakes that cost marks",c:"#7a9e2e",L:[
+{t:"Spelling traps",tip:"British and American spelling are both accepted, but be consistent.",q:[
+["g","Correct the word: \"diarhea\" → ___ (British spelling)",["diarrhoea"],"Double r, then h."],
+["m","Which is correct?",["haemorrhage","hemorrage","haemorhage"],0,"Double r + h."],
+["m","Which is correct?",["occured","occurred","ocurred"],1,"Double c and double r."],
+["g","Correct the word: \"recieve\" → ___",["receive"],"E before i after c."],
+["m","Which is correct?",["fatigue","fatige","fatiuge"],0,"From French."],
+["m","Which is correct?",["admited","admitted","addmitted"],1,"Double t."]]},
+{t:"Confusing pairs",tip:"Similar words, different meanings.",q:[
+["p",[["affect","to influence (verb)"],["effect","a result (noun)"],["advice","a suggestion (noun)"],["advise","to suggest (verb)"]]],
+["m","The drug had no ___ on her pain.",["affect","effect","effective"],1,"Noun = effect."],
+["m","He was ___ to rest.",["advised","adviced","advice"],0,"The verb has an s."],
+["m","She has ___ her weight by 5 kg.",["lost","reduced","loosed"],1,"Reduce her weight by; lose 5 kg."],
+["m","\"Loose stools\" means the stools are",["watery","missing","hard"],0,"Loose, not lose."],
+["m","He ___ of chest pain.",["complains","complaints","complain"],0,"Verb with he: complains."]]},
+{t:"Punctuation",tip:"Short sentences are safer than long ones with many commas.",q:[
+["m","Which is correct?",["However, she improved.","However she, improved.","However; she improved."],0,"Comma after However."],
+["m","The ___ temperature was normal. (one patient)",["patients","patient's","patients'"],1,"One owner: 's."],
+["m","Which is correct?",["He takes aspirin, ramipril and metformin.","He takes, aspirin, ramipril, metformin.","He takes aspirin ramipril metformin."],0,"Commas in a list, then and."],
+["m","Which needs a capital letter?",["Hypertension in mid-sentence","Parkinson's disease","Diabetes in mid-sentence"],1,"Named after a person."],
+["m","\"Mrs Hall, who is 72, lives alone.\" The commas",["add extra information","are wrong","show a question"],0,"The part between commas can be removed."],
+["w","Punctuate in your head","Her wound is healing well and requires no dressing",["heals","requiring"]]]},
+{t:"Count or not?",tip:"Advice, information, equipment and medication as a whole have no plural s.",q:[
+["m","Which is correct?",["She needs some advices.","She needs some advice.","She needs an advice."],1,"Advice is uncountable."],
+["m","Which is correct?",["further information","further informations","a further information"],0,"Uncountable."],
+["m","\"There ___ no evidence of infection.\"",["is","are","were"],0,"Evidence is uncountable."],
+["m","He had two ___ of chest pain.",["episode","episodes","episodic"],1,"Countable plural."],
+["g","Her bloods ___ normal last week. (be)",["were"],"\"Bloods\" is plural."],
+["w","Build it","The equipment is kept in the treatment room",["equipments","are"]]]}]});
+VO.push(["Anorexia (symptom)","loss of appetite"],["Dyspepsia","indigestion"],["Pyrosis","heartburn"],["Flatulence","wind"],["Haematemesis","vomiting blood"],["Ascites","fluid in the tummy"],["Jaundice","yellow skin and eyes"],["Hepatomegaly","a swollen liver"],["Rhinorrhoea","a runny nose"],["Pharyngitis","a sore throat"],["Tinnitus","ringing in the ears"],["Otitis media","a middle ear infection"],["Conjunctivitis","pink eye"],["Myopia","being short-sighted"],["Diplopia","double vision"],["Alopecia","hair loss"],["Erythema","redness of the skin"],["Urticaria","hives, an itchy raised rash"],["Pustule","a small spot filled with pus"],["Decubitus ulcer","a pressure sore, bed sore"],["Arthralgia","joint pain"],["Myalgia","muscle pain"],["Osteoporosis","thin, weak bones"],["Sprain","a stretched or torn ligament"],["Menorrhagia","very heavy periods"],["Amenorrhoea","no periods"],["Menopause","the change, when periods stop"],["Miscarriage","losing a pregnancy"],["Antenatal","before the birth"],["Postpartum","after the birth"],["Neonate","a newborn baby"],["Enuresis","bed-wetting"],["Urinary incontinence","leaking urine"],["Urinary retention","not being able to pass urine"],["Renal calculus","a kidney stone"],["Prostatic hyperplasia","an enlarged prostate"],["Cholecystectomy","an operation to remove the gallbladder"],["Hernia","a bulge through a weak muscle"],["Suture","a stitch"],["Dressing","a cover for a wound"],["Abscess","a painful collection of pus"],["Haematoma","a collection of blood under the skin"],["Thrombosis","a blood clot in a vessel"],["Embolism","a clot that has travelled"],["Aneurysm","a weak, bulging part of an artery"],["Arrhythmia","an irregular heartbeat"],["Angina","chest pain from the heart"],["Cardiac failure","the heart isn't pumping well enough"],["Anaemia","not enough healthy red blood cells"],["Sepsis","a dangerous reaction to an infection"],["Metastasis","cancer that has spread"],["Palliative care","care that focuses on comfort"],["Chemotherapy","medicine to treat cancer"],["Insomnia","trouble sleeping"],["Delirium","sudden confusion"],["Dementia","loss of memory and thinking skills"],["Seizure","a fit"],["Hypoglycaemia","low blood sugar"],["Dehydration","not enough water in the body"],["Contagious","easy to catch from someone"]);

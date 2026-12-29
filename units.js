@@ -1,0 +1,237 @@
+"use strict";
+// Bite-size lessons. Item kinds: m choose [q,opts,answer,why] · l listen [spoken,q,opts,answer] · g type [sentence with ___,answers,why] · w build [prompt,sentence,extra words] · p match [[a,b]x4]
+const UNITS=[
+{t:"First steps",d:"What the test is, and the words you need every day",c:"#2f6bff",L:[
+{t:"Meet the test",tip:"OET has four sub-tests. Listening and Reading are shared by all professions; Writing and Speaking are specific to medicine.",q:[
+["m","How many questions are there in the Listening sub-test?",["24","42","60"],1,"Listening and Reading both have 42 questions."],
+["p",[["Listening","about 40 min"],["Reading","60 min"],["Writing","45 min"],["Speaking","about 20 min"]]],
+["m","Which sub-tests are specific to your profession?",["Listening and Reading","Writing and Speaking","All four"],1,"Everyone takes the same Listening and Reading."],
+["m","Which score is the lowest grade B?",["300","350","450"],1,"Grade B is 350 to 440."],
+["l","You will hear each recording once only.","What does the instruction tell you?",["There is no second play","You can pause it","It plays twice"],0],
+["w","Build the sentence","There is no overall score",["result","an"]]]},
+{t:"Symptoms in plain words",tip:"You write with the medical term. You speak with the plain one.",q:[
+["p",[["Dyspnoea","short of breath"],["Pyrexia","high temperature"],["Syncope","fainting"],["Pruritus","itching"]]],
+["m","Your patient says: \"I keep getting pins and needles.\" You write:",["paraesthesia","palpitations","pruritus"],0,"Pins and needles means tingling: paraesthesia."],
+["l","I've been throwing up since last night.","What is the patient's problem?",["vomiting","dizziness","diarrhoea"],0],
+["g","A patient who \"passed out\" had an episode of ___ (one medical word).",["syncope"],"To pass out is to faint."],
+["m","Which is the best way to ask about dysuria?",["Any dysuria at all?","Does it hurt when you pass urine?","Is your micturition painful?"],1,"Use words the patient uses."],
+["w","Ask in plain English","Have you noticed any swelling in your ankles",["oedema","been"]]]},
+{t:"The body, both ways",tip:"Patients say collarbone, not clavicle. Learn both.",q:[
+["p",[["sternum","breastbone"],["clavicle","collarbone"],["scapula","shoulder blade"],["patella","kneecap"]]],
+["l","It hurts in the pit of my stomach.","Where is the pain?",["the epigastrium","the left flank","the groin"],0],
+["m","\"My waterworks aren't right\" refers to a problem with",["the eyes","passing urine","sweating"],1,"An everyday British phrase for urination."],
+["g","The oesophagus is often called the ___ (or food pipe).",["gullet","foodpipe"],"Gullet is common in British English."],
+["m","\"I've got a dodgy tummy.\" The patient probably has",["a stomach upset","a hernia","weight gain"],0,"Dodgy means unreliable or not right."],
+["p",[["abdomen","tummy"],["thorax","chest"],["trachea","windpipe"],["axilla","armpit"]]]]},
+{t:"Abbreviations",tip:"Case notes are full of abbreviations. Your letter should have very few.",q:[
+["p",[["b.d.","twice a day"],["p.r.n.","when needed"],["NKDA","no known drug allergies"],["SOB","shortness of breath"]]],
+["m","In a letter, \"SOB x 3/7\" becomes",["breathlessness for three days","breathlessness for three weeks","three episodes of breathlessness"],0,"3/7 means three days; 3/52 would be three weeks."],
+["m","\"NAD on exam\" means",["the examination was not done","nothing abnormal was found","the patient was not distressed"],1,"NAD: no abnormality detected."],
+["g","\"PMH\" stands for past ___ history.",["medical"],"PMH: past medical history."],
+["m","Which is best in a letter?",["She takes ramipril od.","She takes ramipril once daily.","Ramipril = daily."],1,"Write it out in full."],
+["w","Expand: \"c/o cough 2/52\"","She complained of a cough for two weeks",["days","complains"]]]}]},
+{t:"Sharper ears",d:"Notes, numbers and the words behind the words",c:"#18a7c9",L:[
+{t:"Catch the detail",tip:"In Part A, write the exact words. One to three words are usually enough.",q:[
+["l","The pain started in my lower back about ten days ago.","Where did the pain start?",["lower back","upper back","lower leg"],0],
+["l","I had my gallbladder out when I was thirty-four.","What did the patient have?",["a gallbladder operation","a gallstone at 44","a scan"],0],
+["l","My mother had a stroke, and my brother's got angina.","Who has angina?",["the mother","the brother","the patient"],1],
+["m","The notes say \"allergic to ___\". What should you predict?",["a number","a substance","a feeling"],1,"Predicting the word type prepares your ear."],
+["l","It's a dull ache, not a sharp pain.","How is the pain described?",["sharp","dull","burning"],1],
+["g","You hear: \"I wear hearing aids in both ears.\" Notes: wears ___ in both ears",["hearing aids"],"Copy the exact words."]]},
+{t:"Numbers and changes",tip:"Speakers correct themselves. Wait for the final version.",q:[
+["l","I take two a day. Well, three if it's a bad day.","How many on a bad day?",["two","three","five"],1],
+["l","It was fifteen, no sorry, fifty milligrams.","What was the dose?",["15 mg","50 mg","60 mg"],1],
+["l","He was admitted on the thirteenth, not the thirtieth.","When was he admitted?",["the 13th","the 30th","the 3rd"],0],
+["l","I used to smoke twenty a day but I'm down to five.","How many now?",["twenty","fifteen","five"],2],
+["m","Which pair is most often confused by ear?",["14 and 40","12 and 50","6 and 60"],0,"Listen for stress: fourTEEN, FORty."],
+["l","We thought it was gout at first, but it turned out to be an infection.","What was the diagnosis?",["gout","an infection","both"],1]]},
+{t:"Same idea, new words",tip:"In Parts B and C the right answer rarely repeats the recording.",q:[
+["p",[["run out of","have none left"],["put off","delay"],["flare up","get worse suddenly"],["wear off","stop working"]]],
+["l","The effects wear off after about four hours.","What does she say about the effects?",["They last four hours","They begin after four hours","They get stronger"],0],
+["m","\"I'd be cautious about that\" means the speaker",["agrees completely","has doubts","is angry"],1,"Cautious signals doubt."],
+["m","\"It's a drop in the ocean\" means it is",["very small","very cold","risky"],0,"A tiny part of what is needed."],
+["l","Frankly, I was expecting far worse.","How does the speaker feel?",["disappointed","pleasantly surprised","worried"],1],
+["p",[["on the mend","recovering"],["under the weather","unwell"],["touch and go","uncertain"],["play it by ear","decide later"]]]]},
+{t:"Why are they talking?",tip:"Phrases like \"I'm really calling because\" reveal the purpose.",q:[
+["l","Before you go, could you make sure the chart's been signed?","What is the speaker doing?",["making a request","giving praise","reporting an error"],0],
+["l","I just wanted to double-check the dose with you.","What is the purpose of the call?",["to change the dose","to confirm the dose","to complain"],1],
+["l","It might be worth asking the dietitian to have a look.","The speaker is",["ordering","suggesting","refusing"],1],
+["m","Which phrase introduces the main point?",["By the way","The thing is","As you know"],1,"\"The thing is\" signals the real issue."],
+["l","I'm afraid we can't do that until the results are back.","The speaker is",["refusing for now","agreeing","apologising for a mistake"],0],
+["w","Build the sentence","I am really calling because the scan was cancelled",["cancel","why"]]]}]},
+{t:"Fast reader",d:"Scan, prove, and spot the writer's view",c:"#8a5cf0",L:[
+{t:"Scan, don't read",tip:"In Part A, headings and numbers show you which text to use.",q:[
+["m","You need the dose for a child. Look first for",["a table or list","the introduction","the references"],0,"Doses usually sit in tables or lists."],
+["m","20 questions in 15 minutes gives you about",["45 seconds each","90 seconds each","two minutes each"],0,"15 × 60 ÷ 20 = 45."],
+["p",[["contraindication","reason not to use it"],["onset","the beginning"],["adverse effect","unwanted result"],["duration","how long it lasts"]]],
+["m","A text headed \"Monitoring\" probably tells you",["what to check, and when","who discovered the drug","how to spell it"],0,"Headings predict content."],
+["g","Text: \"Discard unused solution after 24 hours.\" After how long must unused solution be thrown away? ___",["24 hours","24 h","twenty-four hours"],"Discard means throw away."],
+["m","You cannot find an answer after a minute. You should",["keep looking","move on and return","leave the section"],1,"Every question is worth one mark."]]},
+{t:"Copy it exactly",tip:"Spelling and singular or plural must match the text.",q:[
+["g","Text: \"Apply to clean, dry skin.\" The skin must be clean and ___ .",["dry"],"One word is enough."],
+["m","Text: \"in patients with renal impairment\". Question: \"Reduce the dose in patients with ___\". Write:",["kidney problems","renal impairment","renal impairments"],1,"Use the words in the text."],
+["g","Text: \"Store below 25°C, away from light.\" Keep the product away from ___ .",["light"],"Do not add extra words."],
+["m","Which answer would lose the mark if the text says \"antibiotics\"?",["antibiotics","antibiotic","neither"],1,"Match the plural."],
+["g","Text: \"Elevate the limb above heart level.\" The limb should be raised above ___ .",["heart level"],"Elevate means raise."],
+["p",[["elevate","raise"],["cease","stop"],["commence","start"],["avoid","stay away from"]]]]},
+{t:"The writer's view",tip:"After \"yet\", \"however\" and \"but\", writers say what they really think.",q:[
+["m","\"The app is popular. Whether it helps is another matter.\" The writer is",["enthusiastic","sceptical","neutral"],1,"\"Another matter\" casts doubt."],
+["m","\"The so-called breakthrough\" suggests the writer thinks it is",["overrated","important","new"],0,"So-called signals disagreement with the label."],
+["m","\"It would be a mistake to conclude that…\" The writer is",["warning the reader","apologising","agreeing"],0,"It rejects a likely conclusion."],
+["p",[["sceptical","doubting"],["ambivalent","having mixed feelings"],["dismissive","not taking it seriously"],["wary","careful about risk"]]],
+["m","\"Encouraging, if preliminary, results\" are",["good but early","poor and late","final"],0,"\"If preliminary\" means \"although early\"."],
+["m","\"Few would argue with that\" means",["many disagree","almost everyone agrees","people argue often"],1,"Few = almost nobody."]]},
+{t:"Find the proof",tip:"Put a finger on the line that proves your answer. No line, no answer.",q:[
+["m","\"Staff may leave early only with written approval.\" Which is true?",["Staff can never leave early","Approval must be in writing","Verbal approval is enough"],1,"Only with written approval."],
+["m","\"Gloves are not a substitute for hand washing.\" This means",["wash hands even if you wear gloves","gloves are unnecessary","wash the gloves"],0,"Not a substitute = does not replace."],
+["m","\"The trial was stopped, as this group fared worse.\" What does \"this group\" need from you?",["Check the sentence before","Guess from the topic","Read the title"],0,"Reference words point backwards."],
+["m","\"Unless otherwise instructed, continue the tablets.\" You should",["stop the tablets","continue if no one says otherwise","ask every day"],1,"Unless = if not."],
+["p",[["unless","if not"],["whereas","but, in contrast"],["hence","for this reason"],["despite","although there is"]]],
+["w","Build the sentence","Gloves do not replace hand washing",["replaced","need"]]]}]},
+{t:"Letters that work",d:"Purpose, choice of facts and full sentences",c:"#ff7a3d",L:[
+{t:"Purpose first",tip:"Say who, what for and how urgent in the first sentence.",q:[
+["m","Which opening is best?",["Mr Lee is a 60-year-old man who likes golf.","I am writing to refer Mr Lee for urgent assessment of chest pain.","Hope you are well. I have a patient."],1,"It names the patient, the problem and the urgency."],
+["w","Open the letter","I am writing to refer Mrs Hall for further assessment",["referring","about"]],
+["m","A discharge letter to a GP should state early on",["what the GP needs to do","the ward's phone rota","every daily reading"],0,"The reader wants the action."],
+["g","I am writing to ___ Mr Shaw, who requires review of his wound. (refer / referring)",["refer"],"To + base verb."],
+["m","Purpose is marked from 0 to",["3","5","7"],0,"The other five criteria go up to 7."],
+["m","Which phrase shows urgency politely?",["ASAP!!","I would be grateful for your urgent assessment","Do it now"],1,"Formal and clear."]]},
+{t:"Keep or cut?",tip:"Ask of every fact: does this reader need it to act?",q:[
+["m","For a physiotherapist after a hip fracture, which matters most?",["childhood tonsillectomy","stairs at home","favourite food"],1,"Stairs affect rehabilitation."],
+["m","For a cardiologist, which would you cut?",["father's heart attack at 48","smoking history","a holiday last May"],2,"It changes nothing."],
+["m","For a surgeon, which must stay?",["warfarin","school subjects","hay fever in 1990"],0,"It affects bleeding."],
+["m","Daily normal temperatures for a week are best written as",["seven separate values","\"she remained afebrile\"","nothing at all if fever was the problem"],1,"Summarise."],
+["m","For a dietitian, which fact is most useful?",["he eats one meal a day","he owns a car","he had measles"],0,"It is about nutrition."],
+["w","Summarise the week","He remained stable throughout his admission",["stays","daily"]]]},
+{t:"Notes into sentences",tip:"Add the subject, verb and articles that notes leave out.",q:[
+["w","Expand: \"BP high, started ramipril\"","His blood pressure was high so ramipril was started",["start","were"]],
+["m","\"Pt lives alone\" becomes",["Patient live alone.","The patient lives alone.","Lives alone patient."],1,"Add the article and the -s."],
+["w","Expand: \"nil allergies\"","She has no known allergies",["not","knowing"]],
+["g","\"X-ray: # L wrist\" becomes: An X-ray revealed a ___ of the left wrist.",["fracture"],"# means fracture."],
+["m","\"wound clean, dry\" becomes",["The wound was clean and dry.","Wound clean and dry.","The wound clean, dry."],0,"A sentence needs a verb."],
+["w","Expand: \"abdo soft, non-tender\"","Her abdomen was soft and non-tender",["were","is"]]]},
+{t:"Close it well",tip:"Named reader: sincerely. No name: faithfully.",q:[
+["p",[["Dear Dr Blake","Yours sincerely"],["Dear Doctor","Yours faithfully"],["Please note that","an important warning"],["I would be grateful if","a polite request"]]],
+["m","Which request is clearest?",["Please manage.","Please check her potassium in one week.","Do the needful."],1,"Specific action and time."],
+["w","Finish the letter","Please contact me if you require further information",["informations","contacting"]],
+["m","The body of the letter should be about",["80–100 words","180–200 words","350–400 words"],1,"Longer letters often include irrelevant detail."],
+["g","I would be ___ if you could review his medication.",["grateful"],"The usual polite formula."],
+["m","The safest use of the last five minutes is",["adding new facts","checking grammar and names","rewriting the letter"],1,"Check articles, tenses, names and dates."]]}]},
+{t:"Talk like a doctor",d:"Open, listen, explain and check",c:"#e2456b",L:[
+{t:"A good start",tip:"Greet, introduce yourself, and find out what the patient prefers to be called.",q:[
+["m","Best opening?",["Name? Age?","Good morning, I'm Dr Adel. What would you like to be called?","Sit. What's wrong?"],1,"Warm and respectful."],
+["w","Ask what brought them in","What has brought you in today",["bring","why"]],
+["l","Please, call me Maggie.","What should you say next?",["Nice to meet you, Maggie.","OK, Mrs Margaret.","Why?"],0],
+["m","How long do you have to prepare each card?",["one minute","three minutes","five minutes"],1,"Three to prepare, about five to speak."],
+["m","If you misunderstand the patient, say",["What?","Sorry, could you say that again?","Repeat."],1,"Asking politely costs nothing."],
+["w","Set the agenda","First I would like to ask a few questions",["asking","question"]]]},
+{t:"Open questions",tip:"Open first, then closed questions for the details.",q:[
+["m","Which question is open?",["Is it painful?","How has it been affecting you?","Did it start on Monday?"],1,"It cannot be answered with yes or no."],
+["w","Ask openly","Could you tell me more about the pain",["telling","painful"]],
+["m","The patient pauses. You should",["fill the silence quickly","wait and nod","change the subject"],1,"Silence invites more."],
+["m","Which is a leading question?",["You don't smoke, do you?","Do you smoke at all?","How much do you smoke?"],0,"It pushes towards one answer."],
+["m","Two questions at once, such as \"Any fever or pain, and are you sleeping?\", are",["efficient","confusing","polite"],1,"Ask one at a time."],
+["l","To be honest, I'm not really coping.","What is the best reply?",["Take these tablets.","I'm sorry to hear that. What's been hardest?","Everyone feels like that."],1]]},
+{t:"No jargon",tip:"If your grandmother wouldn't know the word, swap it.",q:[
+["p",[["benign","not cancer"],["chronic","long-term"],["biopsy","a small sample"],["sedation","medicine to relax you"]]],
+["m","Best explanation of an MRI?",["Magnetic resonance imaging of the lumbar spine","A scan that uses magnets to take detailed pictures","It's routine"],1,"Simple and concrete."],
+["w","Explain anticoagulants","These tablets stop your blood from clotting too easily",["clots","coagulation"]],
+["m","\"Your bloods are deranged\" could sound",["reassuring","frightening","friendly"],1,"Say: some of your blood results aren't normal."],
+["g","Instead of \"hypertension\", tell the patient: high blood ___ .",["pressure"],"Everyone knows it."],
+["m","Which comparison helps explain blocked arteries?",["It's atherosclerosis","It's like a pipe that has narrowed","It's stenotic"],1,"A picture helps memory."]]},
+{t:"Chunk and check",tip:"Small piece of information, then a check. Repeat.",q:[
+["m","Which question checks understanding best?",["Do you understand?","OK?","Could you tell me how you'll take these at home?"],2,"It asks the patient to show it."],
+["w","Check kindly","Can I just check I have explained that clearly",["explain","clear"]],
+["m","After giving one key fact, you should",["give five more","pause and ask for questions","end the talk"],1,"Chunk, then check."],
+["m","A good safety net is",["Come back if worse.","If the fever lasts more than two days, or he stops drinking, bring him back.","Good luck."],1,"Specific signs and action."],
+["w","Signpost","Now I would like to explain the next steps",["explaining","step"]],
+["l","So I take one in the morning, and nothing if I feel dizzy?","The patient is",["checking the instructions","refusing treatment","asking for more"],0]]}]},
+{t:"Heart skills",d:"Fear, anger, bad news and reluctance",c:"#ff4d8d",L:[
+{t:"When they're worried",tip:"Name the feeling before you give facts.",q:[
+["m","\"I'm terrified it's cancer.\" Best first reply?",["The chance is only 3%.","I can see how frightening this has been.","Don't worry."],1,"Empathy first, then information."],
+["w","Show empathy","I can understand why you are worried",["worry","understood"]],
+["m","\"Don't worry\" can sound",["dismissive","scientific","rude in every case"],0,"It can close the conversation."],
+["l","I haven't slept since you phoned me.","What does the patient need first?",["sleeping tablets","acknowledgement","a leaflet"],1],
+["m","Best way to explore a worry?",["What worries you most about this?","Why are you worried?","Are you always anxious?"],0,"Open and kind."],
+["p",[["That must be hard","empathy"],["Take your time","patience"],["What worries you most?","exploring"],["We'll do this together","support"]]]]},
+{t:"When they're angry",tip:"Stay calm, acknowledge, then solve.",q:[
+["m","\"I've waited two hours!\" Best reply?",["We're very busy.","I'm sorry you've waited so long. That's frustrating.","Please lower your voice."],1,"Apologise and name the feeling."],
+["w","Apologise","I am sorry that you have had to wait",["waiting","sorrow"]],
+["m","Your tone should be",["slower and calm","louder","joking"],0,"Calm is contagious."],
+["m","After acknowledging anger, you should",["defend the staff","ask what would help now","leave the room"],1,"Move towards a solution."],
+["l","Nobody tells me anything in this place!","What is the real complaint?",["poor communication","bad food","noise"],0],
+["m","Which reply blames the patient?",["Let's sort this out.","You should have asked earlier.","Thank you for telling me."],1,"Avoid \"you should have\"."]]},
+{t:"Difficult news",tip:"Ask what they know, warn, tell, pause.",q:[
+["m","What comes first?",["the treatment plan","finding out what they already know","the statistics"],1,"Start from their understanding."],
+["w","Give a warning","I am afraid I have some difficult news",["difficulty","fear"]],
+["m","After giving the news, you should",["stay quiet for a moment","explain surgery at once","leave a leaflet"],0,"Give time to react."],
+["m","\"Am I going to die?\" Best reply?",["Of course not!","I can't answer that.","That's a very important question. Can I explain what we know so far?"],2,"Honest and supportive."],
+["m","Which word is clearest when cancer is suspected?",["a lesion","a shadow","it could be cancer"],2,"Gentle, but not vague."],
+["l","I think I need to call my husband.","Best reply?",["Of course. Would you like some privacy?","We're nearly finished.","He can read the letter."],0]]},
+{t:"When they say no",tip:"Find the reason before you persuade.",q:[
+["m","\"I don't want any tablets.\" Best reply?",["You must take them.","Can you tell me what puts you off?","Fine."],1,"Explore first."],
+["w","Offer a choice","How would you feel about trying this for two weeks",["feeling","tried"]],
+["m","\"My cousin had terrible side effects.\" You should",["say it is rare and move on","acknowledge it, then explain side effects","call the cousin"],1,"Take the story seriously."],
+["m","Which phrase respects autonomy?",["It's your decision, and I'll support you.","Doctors know best.","You have no choice."],0,"The choice stays with the patient."],
+["l","I suppose I could give it a go.","The patient is",["refusing","cautiously agreeing","angry"],1],
+["m","A small shared goal is",["Lose 20 kg.","Shall we start with a ten-minute walk after dinner?","Exercise more."],1,"Specific and achievable."]]}]},
+{t:"Clean English",d:"The grammar that costs marks",c:"#12a594",L:[
+{t:"Right tense",tip:"Finished time: past simple. Up to now: present perfect.",q:[
+["m","She ___ smoking in 2015.",["stopped","has stopped","stops"],0,"2015 is finished time."],
+["m","He ___ asthma since childhood.",["has","has had","had"],1,"Since + present perfect."],
+["g","On examination, his chest ___ clear. (be)",["was"],"Findings at a past visit take the past simple."],
+["m","Mr Ali ___ admitted on 3 May.",["was","has been","is"],0,"A dated event."],
+["w","Up to now","She has been taking metformin for six years",["since","takes"]],
+["m","He ___ apixaban and has no allergies.",["takes","was taking","took"],0,"Current treatment: present simple."]]},
+{t:"Articles",tip:"Singular countable nouns need a, an or the.",q:[
+["g","She presented with ___ cough. (article)",["a"],"First mention, countable."],
+["m","An X-ray revealed ___ fracture of the tibia.",["a","the","no article"],0,"First mention."],
+["m","He is ___ retired teacher.",["a","the","no article"],0,"Jobs take a/an."],
+["m","She has ___ hypertension.",["a","the","no article"],2,"Most disease names take no article."],
+["g","He was given ___ intravenous infusion. (article)",["an"],"Vowel sound."],
+["m","Which is correct?",["Blood pressure of patient was high.","The patient's blood pressure was high.","The blood pressure of patient high."],1,"Article, possessive and verb."]]},
+{t:"Little words",tip:"Learn verbs together with their prepositions.",q:[
+["p",[["allergic","to"],["complain","of"],["diagnosed","with"],["suffer","from"]]],
+["g","He was admitted ___ hospital.",["to"],"Admitted to; discharged from."],
+["m","She was discharged ___ hospital yesterday.",["of","from","by"],1,"Discharged from."],
+["m","He was treated ___ antibiotics.",["with","by","of"],0,"Treated with a medicine, by a person."],
+["m","She presented ___ abdominal pain.",["by","with","for"],1,"Presented with a symptom."],
+["w","Build it","He was referred to a cardiologist for further tests",["at","in"]]]},
+{t:"Formal and joined up",tip:"Link ideas, avoid contractions, avoid emotion.",q:[
+["m","Most suitable in a letter?",["She's doing great.","She has made a good recovery.","She got better fast!"],1,"Formal and factual."],
+["p",[["However","contrast"],["Therefore","result"],["In addition","adding"],["Subsequently","later"]]],
+["m","He was given fluids; ___, his blood pressure remained low.",["therefore","however","in addition"],1,"An unexpected result."],
+["m","Which is a sentence error?",["He was tired, he went home.","He was tired, so he went home.","He was tired. He went home."],0,"A comma cannot join two sentences."],
+["g","Formal version of \"get\": to ___ a sample. (o…)",["obtain"],"Obtain is the formal verb."],
+["w","Join with whereas","Amlodipine was restarted whereas metformin was withheld",["but","stopping"]]]}]},
+{t:"Exam ready",d:"Timing, traps and the day itself",c:"#f0a818",L:[
+{t:"Beat the clock",tip:"Know your minutes before you sit down.",q:[
+["p",[["Reading Part A","15 min"],["Reading B and C","45 min"],["Writing: reading time","5 min"],["Writing: writing time","40 min"]]],
+["m","When Part A time ends, you",["can return to it later","cannot go back","lose Part B"],1,"Part A is strictly timed."],
+["m","A sensible split for Reading B and C?",["B 10 min, C 35 min","B 30 min, C 15 min","B 40 min, C 5 min"],0,"Part C has more questions and longer texts."],
+["m","With one minute left and three blanks, you should",["leave them","guess","check the first page"],1,"A blank can never score."],
+["m","During the writing reading time you should",["start the letter","select the relevant notes","count words"],1,"Writing is not allowed yet."],
+["w","Remember","Never leave an answer blank",["blanks","leaving"]]]},
+{t:"Common traps",tip:"The option that repeats the exact words is often the wrong one.",q:[
+["l","We considered moving the clinic to Fridays, but Tuesday suits everyone.","When will the clinic be?",["Friday","Tuesday","both"],1],
+["m","An option that is true in real life but not stated in the text is",["correct","wrong","worth half"],1,"Answer from the text only."],
+["m","Copying whole phrases from the notes into your letter shows",["accuracy","weak transformation of notes","good style"],1,"Turn notes into sentences."],
+["m","In Speaking, reading the card aloud is",["a good start","poor communication","required"],1,"Use it as a guide, not a script."],
+["l","I'd love to say yes, but the evidence isn't there.","What is the speaker's answer?",["yes","no","maybe later"],1],
+["m","If you finish the role-play tasks early, you can",["stop talking","summarise and check for concerns","start again"],1,"Keep it natural."]]},
+{t:"Test day in Egypt",tip:"Your ID must match your booking exactly.",q:[
+["m","Which ID should you bring?",["any card with a photo","the same ID used to book","a photo on your phone"],1,"The details must match."],
+["m","In Egypt, OET@Home is",["the usual choice","not normally available","free"],1,"There are test centres in the country."],
+["m","Paper bookings close",["24 days before","7 days before","the day before"],0,"Computer bookings close 7 days before."],
+["m","Speaking may be",["on a different day","skipped","taken in Arabic"],0,"Check the time when you book."],
+["m","The evening before, you should",["learn 100 new words","rest and pack","take a full mock"],1,"Sleep helps more than cramming."],
+["w","Plan it","I will arrive early and bring my passport",["bringing","brought"]]]},
+{t:"Stay calm",tip:"One bad question is one mark. Let it go.",q:[
+["m","You miss one answer in Listening. You should",["think about it","focus on the next question","stop"],1,"The recording continues."],
+["m","Your mind goes blank in Speaking. Say",["nothing","\"Let me just think about that for a moment.\"","\"I forgot.\""],1,"Natural and fluent."],
+["l","Take a slow breath in, and let it out gently.","What are you being asked to do?",["breathe slowly","hold your breath","cough"],0],
+["m","About how many correct answers out of 42 usually earn a B in Reading?",["20","30","41"],1,"You can miss some and still succeed."],
+["p",[["nervous","anxious"],["steady","calm"],["ready","prepared"],["proud","pleased with yourself"]]],
+["w","Tell yourself","I have prepared well and I am ready",["prepare","been"]]]}]}];
+// Placement: one or two items from each skill, easy to hard. [unit, lesson, item]
+const PLACE=[[0,1,2],[0,3,1],[1,0,0],[1,1,1],[1,2,4],[2,0,4],[2,2,0],[2,2,4],[3,0,0],[3,1,1],[4,3,0],[5,0,0],[6,0,1],[6,2,2],[6,3,2]];
