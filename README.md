@@ -2,7 +2,7 @@
 
 A free study app for the OET Medicine English test. It runs in the browser on phones and computers, with no account.
 
-Designed by **Mohamed Elzoghby Nasreldeen**.
+Designed by **Dr. Mohamed Elzoghby Nasreldeen**.
 
 - 56 short lessons on a 3D island map, with points, streaks and badges
 - 3 full mock exams with timing and automatic marking
