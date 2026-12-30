@@ -1,7 +1,8 @@
 "use strict";
 const V={who:people,home,lesson,practice,exams,mock,plan,me,lessons,official,listening:()=>exView("L"),reading:()=>exView("R"),writing,speaking,vocab,exam};let cur;
 const TAB={home:"home",lesson:"home",exams:"exams",mock:"exams",official:"exams",plan:"plan",me:"me",who:"me",exam:"me"};
-function route(){const h=location.hash.slice(1),k=!P.cur?"who":V[h]?h:"home",nw=cur!==k;if(nw||k==="lessons"){seq++;going=false;stopAudio()}if(nw)repaint=null;const was=cur;cur=k;document.body.classList.toggle("focus",k==="lesson");V[k]();document.querySelectorAll("#nav a").forEach(a=>a.hash==="#"+(TAB[k]||"practice")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(nw&&was)scrollTo(0,0)}
+const pr0=["practice","Practice"],UP={listening:pr0,reading:pr0,writing:pr0,speaking:pr0,lessons:pr0,vocab:pr0,mock:["exams","Exams"],official:["exams","Exams"],exam:["me","Me"]};
+function route(){const h=location.hash.slice(1),k=!P.cur?"who":V[h]?h:"home",nw=cur!==k;if(nw||k==="lessons"){seq++;going=false;stopAudio()}if(nw)repaint=null;const was=cur;cur=k;document.body.classList.toggle("focus",k==="lesson");V[k]();const up=UP[k],cr=$("crumb");cr.hidden=!up;if(up)cr.innerHTML=`<a href="#${up[0]}">‹ Back to ${up[1]}</a><a href="#home">My next step</a>`;document.querySelectorAll("#nav a").forEach(a=>a.hash==="#"+(TAB[k]||"practice")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(nw&&was)scrollTo(0,0)}
 addEventListener("hashchange",route);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,C,T,R,MK,p:P.cur}));
 const boot=d=>{if(d?.S&&d.p===P.cur&&d.S.at>=S.at)S={...fresh(),...d.S};if(d?.C)C={...d.C,busy:false};R=d?.R||null;MK=d?.MK||null;if(d?.T){T=d.T;tick()}hud();route();if(streak()&&!todayXP())setTimeout(()=>toast(`Do one lesson today to keep your ${streak()}-day streak`),1200)};
